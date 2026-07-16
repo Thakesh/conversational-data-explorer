@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversational Data Explorer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex">
+  <div id="sidebar" class="w-72 bg-white border-r p-4 overflow-y-auto hidden md:block">
+    <h2 class="font-semibold text-sm text-gray-500 uppercase tracking-wide mb-3">Schema</h2>
+    <div id="schemaTree" class="text-xs space-y-1"></div>
+  </div>
+  <div class="flex-1 flex flex-col">
+    <header class="bg-white border-b px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <h1 class="text-lg font-bold text-blue-700">Conversational Data Explorer</h1>
+        <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full flex items-center gap-1">
+          <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Read-Only Safe
+        </span>
+      </div>
+      <div class="flex gap-2">
+        <button id="seedBtn" class="text-xs bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded">Seed Data</button>
+        <button id="clearBtn" class="text-xs bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded">Clear Chat</button>
+      </div>
+    </header>
+    <div id="messages" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+    <form id="chatForm" class="border-t bg-white p-4 flex gap-3">
+      <input id="questionInput" type="text" placeholder="Ask a question about the IT help desk data..." class="flex-1 border rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <button type="submit" class="bg-blue-600 text-white px-5 py-2 rounded-lg text-sm hover:bg-blue-700">Ask</button>
+    </form>
+  </div>
+<script src="app.js"></script>
+</body>
+</html>
